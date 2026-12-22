@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Audit Trail — Bsport | Miguel Alonso</title>
-<meta name="description" content="A searchable, filterable log of everything that happens in a Bsport studio — bookings, passes, communications, classes and payments — with CSV export and an AI-powered Ask the trail query bar.">
+<title>Rebuilding a studio back office on a new design system — Bsport | Miguel Alonso</title>
+<meta name="description" content="Over six months I led design for Bsport's back-office redesign, moving legacy studio-operations workflows onto a unified design system. This page covers Audit trail, a searchable log of everything that happens in a studio, designed and prototyped in two weeks.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230b0b0d%22/><text x=%2250%22 y=%2266%22 font-size=%2258%22 text-anchor=%22middle%22 fill=%22%23a7ffb0%22 font-family=%22monospace%22>M</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,12 +31,14 @@
 <header class="project-hero wrap">
   <a class="back-link" href="../index.html#work">← All work</a>
   <div class="tags reveal in"><span class="tag">Bsport</span><span class="tag">Studio operations</span><span class="tag">Search &amp; AI</span><span class="tag">2026</span></div>
-  <h1 class="reveal in">A searchable log of everything that happens in a studio.</h1>
-  <p class="dek reveal in">Audit trail gives studio owners and staff a filterable record of bookings, passes &amp; credits, communications, classes, and invoices &amp; payments — including automated events from connected apps like ClassPass — plus CSV export and an AI-powered “Ask the trail” bar.</p>
+  <h1 class="reveal in">Rebuilding a studio back office on a new design system</h1>
+  <p class="dek reveal in">Over six months I led design for Bsport’s back-office redesign, moving legacy studio-operations workflows onto a unified design system. This page covers Audit trail, a searchable log of everything that happens in a studio, designed and prototyped in two weeks.</p>
 
   <div class="meta-strip reveal">
     <div><span class="k">COMPANY</span><span class="v">Bsport</span></div>
     <div><span class="k">ROLE</span><span class="v">Lead Designer (Freelance)</span></div>
+    <div><span class="k">TEAM</span><span class="v">2 backend engineers, 1 frontend engineer</span></div>
+    <div><span class="k">DURATION</span><span class="v">6 months (back-office redesign) · 2 weeks (Audit trail)</span></div>
     <div><span class="k">YEAR</span><span class="v">2026</span></div>
     <div><span class="k">TOOLS</span><span class="v">Cursor · Figma · GitLab</span></div>
   </div>
@@ -55,10 +57,13 @@
 
   <h2>Problem to solve</h2>
   <p>Account activity was scattered. A cancelled booking, a ClassPass check-in, a credit adjustment or an invoice change could live in different tools, with no single place to search, filter or explain the sequence. Support tickets piled up around “who did what, and when?” — and the existing log was too thin to answer that without digging.</p>
-  <p>The brief for Audit trail V3 was to make that history usable: one searchable, filterable trail that studio teams could trust, export, and query in plain language.</p>
+  <p>The brief for Audit trail was to make that history usable: one searchable, filterable trail that studio teams could trust, export, and query in plain language. Success meant a studio owner could answer “who did what, and when?” in seconds, without opening a support ticket.</p>
+
+  <h2>My role</h2>
+  <p>I led design from discovery to handoff across the redesign. On Audit trail I defined the filtering and search model, designed the “Ask the trail” interaction and built the prototype in code, working with two backend engineers and one frontend engineer.</p>
 
   <h2>The product</h2>
-  <p>Audit trail V3 is a working operations log for the studio account. It lists every relevant event with date &amp; time, team member, category, action and item — so a cancelled class or an added pass credit is as easy to find as a payment.</p>
+  <p>Audit trail is a working operations log for the studio account. It lists every relevant event with date &amp; time, team member, category, action and item — so a cancelled class or an added pass credit is as easy to find as a payment.</p>
   <ul>
     <li><strong>Filter and display controls</strong> — narrow the trail by category, person or time instead of scrolling a raw dump.</li>
     <li><strong>Cross-system events</strong> — including automated activity from connected apps like ClassPass, not only actions taken inside Bsport.</li>
@@ -69,48 +74,31 @@
   <div class="visual has-image reveal">
     <video src="../assets/video/ai-design-flow-audit-trail.mp4" poster="../assets/img/audit-trail-ui.jpg" controls muted loop playsinline preload="metadata"></video>
   </div>
-  <p>Audit trail V3 as a working prototype — filtering, search, CSV export, and the “Ask the trail” query bar, all functional on day one.</p>
+  <p>Audit trail as a working prototype — filtering, search, CSV export, and the “Ask the trail” query bar, all functional on day one.</p>
 
-  <h2>What we validated</h2>
-  <p>The prototype ran against a live local environment and was used with real stakeholders before anything was rebuilt for production. That let the team pressure-test empty states, filter combinations, and whether “Ask the trail” returned answers people could act on — not just whether the layout looked right.</p>
+  <h2>How it was validated</h2>
+  <p>The redesign ran on continuous review. I shared work with stakeholders and the design team throughout, and real users tested each project before it was rebuilt for production.</p>
+
+  <h2>What I learned from users</h2>
+  <p>Interviews with studio teams showed how they actually use the tool day to day, including the shortcuts and habits they rely on. I used those insights to shape the filtering, search and navigation model, so the most frequent tasks stay fast.</p>
 
   <section class="method-layer reveal" id="method" aria-labelledby="method-title">
-    <p class="layer-kicker">How it was designed</p>
-    <h2 id="method-title">The AI design flow</h2>
-    <p>This project was also a test of a leaner path from brief to a testable prototype: built in code with an AI pair-programmer, versioned in GitLab, and shared with real users before a single line of production code was written.</p>
-
-    <ul>
-      <li><strong>Discovery &amp; research</strong> — grounding the problem before any screen exists: existing research, prior art, support tickets, and usage data in a shared set of docs.</li>
-      <li><strong>Alignment with product</strong> — walking through the PRD with the PM to pin down requirements and negotiate scope.</li>
-      <li><strong>Rapid prototyping, in code, with AI</strong> — a static Figma pass settles layout where needed, but the prototype that gets tested is built with Cursor and pushed to GitLab. That branch spins up an <strong>ephemeral environment</strong> — a temporary, shareable, live instance — so reviewers react to a running interface, not a flat image.</li>
-      <li><strong>Validate with users</strong> — the environment’s link makes testing lightweight: no build step, no local setup, just a URL. Feedback goes back into the same branch.</li>
-      <li><strong>Handoff to engineering</strong> — because the prototype already lives in GitLab as real code, handoff is a continuation of the same merge request, not a separate export step.</li>
-    </ul>
+    <h2 id="method-title">How I prototype</h2>
+    <p>For this project I prototyped in code with an AI pair-programmer instead of handing off static designs. The prototype lived in GitLab, ran in a temporary shareable environment for testing, and became the starting point for engineering.</p>
 
     <div class="visual has-image">
-      <img src="../assets/img/ai-design-flow-cursor.jpg" alt="Cursor connected to the project repo, with the Audit trail V3 prototype running locally alongside the AI chat panel.">
+      <img src="../assets/img/ai-design-flow-cursor.jpg" alt="Cursor connected to the project repo, with the Audit trail prototype running locally alongside the AI chat panel.">
     </div>
-    <p>Cursor connected to the project repo, with Audit trail V3 running against the local dev environment — AI panel on the right coordinating the dev server.</p>
-
-    <div class="note">
-      <strong>Why code first:</strong> a clickable, real prototype surfaces edge cases, data states, and interaction quirks that a static comp hides — and it’s already halfway to the real implementation.
-    </div>
-
-    <h3>Why this flow worked here</h3>
-    <ul>
-      <li><strong>Fewer translation losses</strong> — design intent survives handoff because it’s already expressed in code.</li>
-      <li><strong>Real feedback, earlier</strong> — stakeholders react to something that behaves like the product.</li>
-      <li><strong>One source of truth</strong> — the prototype, the review, and the eventual implementation share the same GitLab history.</li>
-      <li><strong>Shareable by default</strong> — ephemeral environments turn every prototype into a link anyone can open.</li>
-    </ul>
+    <p>Cursor connected to the project repo, with Audit trail running against the local dev environment — AI panel on the right coordinating the dev server.</p>
   </section>
 
   <h2>Outcomes</h2>
   <ul>
-    <li><strong>Edge cases surfaced before build</strong> — testing a live, code-backed prototype exposed empty states, filter combinations, and data quirks long before production engineering started.</li>
-    <li><strong>Faster, cleaner engineering handoff</strong> — because the validated prototype already lived in GitLab as real code, engineering picked up the same merge request instead of translating static specs.</li>
-    <li><strong>Aligned with the unified design system</strong> — moved legacy studio-operations workflows onto a consistent pattern library across the B2B back office.</li>
-    <li><strong>Validated AI interaction model</strong> — stakeholders tested “Ask the trail” against realistic event logs to confirm it returned clear, actionable answers.</li>
+    <li>Edge cases, empty states and filter combinations surfaced before production work started.</li>
+    <li>Engineering continued the same merge request instead of working from static specs.</li>
+    <li>Legacy studio-operations workflows now sit on one consistent pattern library across the B2B back office.</li>
+    <li>Stakeholders confirmed “Ask the trail” returned clear, actionable answers against realistic event logs.</li>
+    <li>User interviews shaped the interaction model: the design follows how studio teams really work, not how a spec assumed they would.</li>
   </ul>
 
 </article>
