@@ -273,6 +273,13 @@ ul{ margin:0; padding:0; }
   font-size: 13px;
   color: var(--ink-faint);
 }
+.section-head:has(+ .section-intro){ margin-bottom: 14px; }
+.section-intro{
+  font-size: 16px;
+  color: var(--ink-dim);
+  max-width: 620px;
+  margin: 0 0 28px;
+}
 
 /* ---------- work list ---------- */
 .work-list{ display:flex; flex-direction: column; }
